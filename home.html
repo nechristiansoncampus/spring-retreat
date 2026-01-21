@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Revelation: A Call to Overcome — Spring Retreat</title>
+  <meta name="description" content="A college Christian spring retreat centered on Revelation: A Call to Overcome." />
+  <meta name="theme-color" content="#f7fbff" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------
+       Spring / light theme tokens
+    -------------------------- */
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#f3fbf6;
+      --ink:#0b1220;
+      --muted: rgba(11,18,32,.68);
+      --muted2: rgba(11,18,32,.55);
+
+      --card: rgba(255,255,255,.72);
+      --card2: rgba(255,255,255,.54);
+      --line: rgba(11,18,32,.10);
+
+      /* Spring pastels (still punchy) */
+      --accent1:#7c3aed; /* violet */
+      --accent2:#06b6d4; /* cyan */
+      --accent3:#22c55e; /* green */
+      --accent4:#fb7185; /* rose */
+
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(11,18,32,.12);
+      --shadow2: 0 10px 28px rgba(11,18,32,.10);
+      --max: 1080px;
+
+      --cue-h: 52px;          /* scrollCue height-ish */
+      --cue-gap: 14px;        /* breathing room */
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin:0;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1100px 700px at 50% -10%, rgba(124,58,237,.16), transparent 62%),
+        radial-gradient(900px 620px at 90% 15%, rgba(6,182,212,.14), transparent 60%),
+        radial-gradient(900px 620px at 10% 75%, rgba(34,197,94,.12), transparent 62%),
+        radial-gradient(700px 520px at 70% 90%, rgba(251,113,133,.10), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    button{ font: inherit; }
+
+    /* -------------------------
+       Scroll progress bar (lighter)
+    -------------------------- */
+    .progress{
+      position: fixed;
+      top:0; left:0; right:0;
+      height: 3px;
+      z-index: 80;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      opacity: .95;
+    }
+
+    /* -------------------------
+       Layout: scroll-snap sections
+    -------------------------- */
+    main{
+      height: 100svh;
+      overflow-y: auto;
+      scroll-snap-type: y proximity;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+      scroll-padding-top: 18px;
+      scroll-padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    }
+
+    section{
+      min-height: 100svh;
+      scroll-snap-align: start;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px 16px 22px;
+      padding-bottom: calc(26px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .wrap{
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+    }
+
+    /* -------------------------
+       Hero
+    -------------------------- */
+    .heroGrid{
+      display:grid;
+      gap: 16px;
+      align-items: stretch;
+      grid-template-columns: 1fr;
+    }
+
+    /* ===== Hero Title System ===== */
+
+    .titleBlock{
+      margin-top: 6px;
+      padding: 10px 2px;
+      border-radius: 18px;
+
+      /* subtle paper-like lift so text pops over gradients/video */
+      background: radial-gradient(
+        700px 160px at 20% 10%,
+        rgba(255,255,255,.72),
+        rgba(255,255,255,0)
+      );
+    }
+
+    .heroTitle{
+      font-family: "Fraunces", serif;
+      margin: 0;
+      letter-spacing: -0.015em;
+      color: rgba(11,18,32,.96);
+    }
+
+    /* Main word: REVELATION */
+    .titleMain{
+      display: block;
+      font-size: clamp(44px, 13vw, 72px);
+      line-height: .92;              /* tight = power */
+      margin: 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.35),
+        0 16px 40px rgba(0,0,0,.20);
+
+      position: relative;
+    }
+
+    /* underline accent */
+    /* .titleMain::after{
+      content:"";
+      display:block;
+      width: 86px;
+      height: 3px;
+      margin-top: 10px;
+      border-radius: 999px;
+
+      background: linear-gradient(
+        90deg,
+        rgba(124,58,237,.75),
+        rgba(6,182,212,.65),
+        rgba(34,197,94,.55)
+      );
+      box-shadow: 0 10px 24px rgba(6,182,212,.16);
+    } */
+
+    /* Subtitle */
+    .titleSub{
+      display: block;
+      font-size: clamp(20px, 5vw, 25px);
+      line-height: 1.05;
+      font-weight: 650;
+      opacity: .92;
+    }
+    /* ===== End Hero Title System ===== */
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.60);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+      transform: scale(.98);
+      transform-origin: left top;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(124,58,237,.12), rgba(6,182,212,.10), rgba(34,197,94,.08));
+      border: 1px solid rgba(11,18,32,.10);
+      font-size: 12.5px;
+      color: rgba(11,18,32,.70);
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .dot{
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: var(--accent3);
+      box-shadow: 0 0 18px rgba(34,197,94,.35);
+    }
+
+    /* Make the topbar a two-row layout */
+    .topbarGrid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* Row 1: title pill fills the width */
+    .badgeRow{
+      width: 100%;
+    }
+    .badgeRow .badge{
+      width: 100%;
+      justify-content: center;   /* center text */
+      white-space: normal;       /* allow wrap if needed */
+    }
+
+    /* Row 2: three equal buttons */
+    .pillRow{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* Ensure pills don't overflow their grid cells */
+    .pillBtn{
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Safety: prevents “poking out” issues when content is wider than container */
+    .topbar, .pillRow{
+      min-width: 0;
+    }
+
+    .pillLinks{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .pill{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,18,32,.10);
+      background: rgba(255,255,255,.55);
+      font-size: 12.5px;
+      color: rgba(11,18,32,.66);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .pill:active{ transform: scale(.98); }
+    .pill:hover{ background: rgba(255,255,255,.78); }
+
+    .videoCard{
+      position: relative;
+      border-radius: 22px;
+      overflow:hidden;
+      background: #000;
+      box-shadow: 0 18px 48px rgba(0,0,0,.22);
+    }
+
+    /* On small screens: let the video breathe */
+    @media (max-width: 600px){
+      .videoCard{
+        border-radius: 26px;
+      }
+    }
+
+    /* Reel ratio */
+    .videoCard::before{
+      content:"";
+      display:block;
+      padding-top: 177.78%; /* 9:16 */
+    }
+    .videoCard video{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit: cover;
+    }
+
+    /* “Sunlit spring” overlay */
+    .videoOverlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0,0,0,0.08) 0%,
+          rgba(0,0,0,0.10) 35%,
+          rgba(0,0,0,0.28) 70%,
+          rgba(0,0,0,0.42) 100%
+        );
+      pointer-events:none;
+    }
+
+    /* Sound toggle button */
+    .soundToggle{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.40);
+      color: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .soundToggle:active{
+      transform: scale(.98);
+    }
+
+    .soundToggle .label{
+      font-size: 12.5px;
+      letter-spacing: .2px;
+    }
+
+    .iconSpeaker{
+      display: block;
+    }
+
+    /* Default = muted */
+    .iconWave{
+      opacity: 0;
+    }
+    .iconMute{
+      opacity: 1;
+    }
+
+    /* When sound is ON */
+    .soundToggle[aria-pressed="true"] .iconWave{
+      opacity: 1;
+    }
+    .soundToggle[aria-pressed="true"] .iconMute{
+      opacity: 0;
+    }
+
+    /* Smooth transitions */
+    .iconWave,
+    .iconMute{
+      transition: opacity .2s ease;
+    }
+
+    .heroCopy{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      padding: 14px 2px 0;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(30px, 8vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* subtle gradient title */
+    .titleGlow{
+      background: linear-gradient(90deg, rgba(11,18,32,.98), rgba(11,18,32,.88), rgba(124,58,237,.95));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(11,18,32,.12);
+      background: rgba(255,255,255,.70);
+      color: rgba(11,18,32,.92);
+      box-shadow: var(--shadow2);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 150px;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn:hover{ background: rgba(255,255,255,.86); }
+
+    .btnPrimary{
+      border: 1px solid rgba(6,182,212,.26);
+      background: linear-gradient(90deg, rgba(124,58,237,.14), rgba(6,182,212,.14), rgba(34,197,94,.12));
+      box-shadow: 0 16px 40px rgba(6,182,212,.10);
+    }
+    .btnPrimary::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.40) 35%, transparent 70%);
+      transform: translateX(-60%);
+      opacity: 0;
+      transition: opacity .2s ease;
+      pointer-events:none;
+    }
+    .btnPrimary:hover::after{
+      opacity: 1;
+      animation: shine 1.2s ease;
+    }
+    @keyframes shine{
+      from{ transform: translateX(-60%); }
+      to{ transform: translateX(60%); }
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .metaCard{
+      border-radius: var(--radius);
+      border: 1px solid rgba(11,18,32,.10);
+      background: rgba(255,255,255,.62);
+      padding: 12px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+    }
+    .metaCard b{
+      display:block;
+      font-size: 12px;
+      letter-spacing:.10em;
+      text-transform: uppercase;
+      color: rgba(11,18,32,.62);
+      margin-bottom: 6px;
+    }
+    .metaCard .value{
+      font-size: 15px;
+      color: rgba(11,18,32,.90);
+      line-height: 1.35;
+    }
+    .metaCard .hint{
+      font-size: 12.5px;
+      color: rgba(11,18,32,.58);
+      margin-top: 2px;
+    }
+
+    /* Scroll cue */
+    .scrollCue{
+      position:absolute;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: rgba(11,18,32,.64);
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,18,32,.10);
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .scrollCue.isHidden{
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+      pointer-events: none;
+    }
+
+    /* Hero only: reserve space for the floating scroll cue */
+    #top{
+      padding-bottom: calc(22px + var(--cue-h) + var(--cue-gap) + env(safe-area-inset-bottom));
+    }
+
+    .mouse{
+      width: 18px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,18,32,.18);
+      position:relative;
+      background: rgba(255,255,255,.45);
+    }
+    .mouse::after{
+      content:"";
+      width: 4px; height: 4px;
+      border-radius: 999px;
+      background: rgba(11,18,32,.55);
+      position:absolute;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+      animation: wheel 1.5s infinite ease;
+    }
+    @keyframes wheel{
+      0%{ transform: translateX(-50%) translateY(0); opacity: .9; }
+      70%{ transform: translateX(-50%) translateY(9px); opacity: .25; }
+      100%{ opacity: 0; }
+    }
+
+    /* -------------------------
+       Sections: info panels
+    -------------------------- */
+    .panel{
+      border-radius: calc(var(--radius) + 4px);
+      border: 1px solid rgba(11,18,32,.10);
+      background: rgba(255,255,255,.62);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(11,18,32,.62);
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .kicker .bar{
+      width: 18px; height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      box-shadow: 0 0 18px rgba(6,182,212,.16);
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .list{
+      margin: 10px 0 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+    }
+    .list li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      color: rgba(11,18,32,.80);
+      line-height: 1.45;
+    }
+    .check{
+      width: 18px; height: 18px;
+      border-radius: 7px;
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, rgba(6,182,212,.18), rgba(34,197,94,.14));
+      border: 1px solid rgba(11,18,32,.10);
+      position:relative;
+      margin-top: 1px;
+      box-shadow: 0 10px 18px rgba(6,182,212,.10);
+    }
+    .check::after{
+      content:"";
+      position:absolute;
+      left: 5px;
+      top: 4px;
+      width: 7px; height: 4px;
+      border-left: 2px solid rgba(11,18,32,.75);
+      border-bottom: 2px solid rgba(11,18,32,.75);
+      transform: rotate(-45deg);
+    }
+
+    /* -------------------------
+       Spring “petal” blobs (subtle)
+    -------------------------- */
+    .blob{
+      position:absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 44% 56% 50% 50% / 50% 40% 60% 50%;
+      filter: blur(36px);
+      opacity: .22;
+      pointer-events:none;
+      transform: translate3d(0,0,0);
+      animation: float 10s ease-in-out infinite;
+    }
+    .blob.one{
+      top: -90px; left: -160px;
+      background: radial-gradient(circle at 35% 35%, rgba(251,113,133,.55), transparent 62%);
+      animation-delay: -1.2s;
+    }
+    .blob.two{
+      bottom: -140px; right: -170px;
+      background: radial-gradient(circle at 40% 40%, rgba(6,182,212,.52), transparent 62%);
+      animation-delay: -4.6s;
+    }
+    @keyframes float{
+      0%,100%{ transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+      50%{ transform: translate3d(18px,-16px,0) rotate(6deg) scale(1.04); }
+    }
+
+    /* -------------------------
+       Reveal-on-scroll
+    -------------------------- */
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .7s ease, transform .7s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -------------------------
+       Desktop enhancements
+    -------------------------- */
+    @media (min-width: 860px){
+      section{ padding: 28px 20px; }
+      .heroGrid{
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .heroCopy{ padding: 0; }
+      .meta{ grid-template-columns: 1fr 1fr; }
+      .grid2{ grid-template-columns: 1fr 1fr; }
+    }
+
+    /* -------------------------
+       Reduced motion
+    -------------------------- */
+    @media (prefers-reduced-motion: reduce){
+      main{ scroll-behavior: auto; }
+      .blob, .mouse::after{ animation: none !important; }
+      .reveal{ transition: none; transform: none; opacity: 1; }
+      .btnPrimary:hover::after{ animation: none; }
+    }
+  </style>
+  <script>
+    const heroVideo = document.getElementById('heroVideo');
+    const soundToggle = document.querySelector('.soundToggle');
+  </script>
+</head>
+
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="scroller">
+    <!-- HERO -->
+    <section id="top">
+      <div class="blob one" aria-hidden="true"></div>
+      <div class="blob two" aria-hidden="true"></div>
+
+      <div class="wrap heroGrid">
+        <div class="videoCard reveal">
+          <video
+            id="heroVideo"
+            src="./SR2025_Reel.mp4"
+            poster="poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <button id="soundToggle" class="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+            <span class="icon" aria-hidden="true">
+              <svg
+                class="iconSpeaker"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- speaker body -->
+                <path d="M11 5L6 9H3v6h3l5 4z" />
+                <!-- muted slash (hidden when sound on) -->
+                <line class="iconMute" x1="22" y1="2" x2="2" y2="22" />
+                <!-- sound waves (hidden when muted) -->
+                <path class="iconWave" d="M15.5 8.5a4 4 0 010 7" />
+                <path class="iconWave" d="M18.5 5.5a8 8 0 010 13" />
+              </svg>
+            </span>
+            <span class="label">Sound</span>
+          </button>
+          <div class="videoOverlay"></div>
+        </div>
+
+        <div class="heroCopy">
+          <div class="topbar reveal topbarGrid">
+            <div class="badgeRow">
+              <span class="badge"><span class="dot"></span> Christiains on Campus Spring Retreat</span>
+            </div>
+
+            <nav class="pillRow" aria-label="Quick links">
+              <a class="pill pillBtn" href="#details">Details</a>
+              <a class="pill pillBtn" href="#schedule">Schedule</a>
+              <a class="pill pillBtn" href="#register">Register</a>
+            </nav>
+          </div>
+
+          <h1 class="reveal heroTitle">
+            <span class="titleMain">Revelation</span>
+            <span class="titleSub">A Call to Overcome</span>
+          </h1>
+          <p class="subtitle reveal">
+            A weekend of singing, praising, and seeing Christ in the book of Revelation.
+          </p>
+
+          <div class="ctaRow reveal">
+            <a class="btn btnPrimary" href="#register" aria-label="Register now">
+              Register
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn" href="#details" aria-label="Learn more">
+              Learn more
+            </a>
+          </div>
+
+          <div class="meta">
+            <div class="metaCard reveal">
+              <div>
+                <b>When</b>
+                <div class="value">Feb 21–22</div>
+                <div class="hint">Saturday morning → Sun afternoon</div>
+              </div>
+              <div aria-hidden="true">🗓️</div>
+            </div>
+            <div class="metaCard reveal">
+              <div>
+                <b>Where</b>
+                <div class="value">Camp Incarnation</div>
+                <div class="hint">~2 hours from Boston</div>
+              </div>
+              <div aria-hidden="true">📍</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scrollCue" href="#details" aria-label="Scroll for more">
+        <span class="mouse" aria-hidden="true"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="details">
+      <div class="wrap panel reveal">
+        <div class="kicker"><span class="bar"></span> What to expect</div>
+        <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Time alone with Jesus. Revelation from the word of God. Companionships in Christ.</h2>
+        <p style="margin:0; color: var(--muted); line-height:1.6;">
+          We'll open the Word, sing, pray, and fellowship together, giving the Lord the opportunity to speak to us.
+          Feel free to bring a friend!
+        </p>
+
+        <div class="grid2">
+          <div>
+            <ul class="list">
+              <li><span class="check"></span><span><b>Messages from the Bible</b> that help you experience and enjoy Christ.</span></li>
+              <li><span class="check"></span><span><b>Singing</b> to turn our hearts to the Lord Jesus.</span></li>
+              <li><span class="check"></span><span><b>Small groups</b> for open conversation and encouragement.</span></li>
+            </ul>
+          </div>
+          <div>
+            <ul class="list">
+              <li><span class="check"></span><span><b>Rest + fun</b>: games, snow, and snacks.</span></li>
+              <li><span class="check"></span><span><b>Jesus time</b>: personal prayer and time alone with the Lord.</span></li>
+              <li><span class="check"></span><span><b>Practical support</b>: rides, scholarships, and first-time-friendly vibes.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule">
+      <div class="wrap panel reveal">
+        <div class="kicker"><span class="bar"></span> Weekend Breakdown</div>
+        <h2 style="margin:0 0 10px; font-size: 24px; letter-spacing:-.01em;">Simple schedule. Awesome weekend</h2>
+
+        <div class="grid2">
+          <div class="metaCard" style="margin:0;">
+            <div>
+              <b>Saturday</b>
+              <div class="value">Session 1 • Small groups • Free time</div>
+              <div class="hint">Worship night + prayer</div>
+            </div>
+            <div aria-hidden="true">☀️</div>
+          </div>
+
+          <div class="metaCard" style="margin:0;">
+            <div>
+              <b>Sunday</b>
+              <div class="value">Session 3 • Communion • Send-off</div>
+              <div class="hint">Return to campus</div>
+            </div>
+            <div aria-hidden="true">🕊️</div>
+          </div>
+
+          <div class="metaCard" style="margin:0;">
+            <div>
+              <b>Bring</b>
+              <div class="value">Bible • warm layers • water bottle</div>
+              <div class="hint">Optional: journal, board games</div>
+            </div>
+            <div aria-hidden="true">🎒</div>
+          </div>
+        </div>
+
+        <p style="margin: 14px 0 0; color: var(--muted2); line-height:1.6;">
+          Tip: Keep the schedule flexible. The best moments are often unplanned.
+        </p>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register">
+      <div class="wrap panel reveal">
+        <div class="kicker"><span class="bar"></span> Register</div>
+        <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Save your spot</h2>
+        <p style="margin:0 0 14px; color: var(--muted); line-height:1.6;">
+          Registration includes lodging + meals. Scholarships available—don’t let cost stop you.
+        </p>
+
+        <div class="ctaRow" style="margin: 0;">
+          <a class="btn btnPrimary" href="https://example.com/register">Open registration</a>
+          <a class="btn" href="mailto:retreat@yourcampus.org">Ask a question</a>
+        </div>
+
+        <div style="height: 14px;"></div>
+
+        <div class="metaCard" style="margin:0;">
+          <div>
+            <b>Contact</b>
+            <div class="value">[Name] • [Phone or Email]</div>
+            <div class="hint">Rides? scholarship? roommate request? we got you.</div>
+          </div>
+          <div aria-hidden="true">💬</div>
+        </div>
+
+        <p style="margin: 14px 0 0; color: rgba(11,18,32,.55); font-size: 12.5px; line-height:1.6;">
+          By registering, you agree to the retreat guidelines and code of conduct.
+        </p>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // Scroll progress bar + subtle scroll-reactive motion on the reel card
+  const scroller = document.getElementById('scroller');
+  const progress = document.querySelector('.progress');
+  const videoCard = document.querySelector('.videoCard');
+  const scrollCue = document.querySelector('.scrollCue');
+
+  function onScroll(){
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const y = scroller.scrollTop;
+    const p = max > 0 ? y / max : 0;
+
+    if (progress) {
+      progress.style.transform = `scaleX(${p})`;
+    }
+
+    // gentle motion
+    if(videoCard){
+      const tilt = Math.max(-5, Math.min(5, (p - 0.15) * 14));
+      videoCard.style.transform = `translateY(${Math.min(9, y * 0.018)}px) rotate(${tilt}deg)`;
+    }
+
+    // Hide scroll cue after a tiny scroll to avoid covering content
+    if (scrollCue) {
+      scrollCue.classList.toggle('isHidden', y > 40);
+    }
+  }
+
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal-on-scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    for(const e of entries){
+      if(e.isIntersecting) e.target.classList.add('in');
+    }
+  }, { root: scroller, threshold: 0.12 });
+
+  revealEls.forEach(el => io.observe(el));
+
+  // If Instagram embeds are present, ask Instagram to (re)scan once everything is loaded
+  window.addEventListener("load", () => {
+    if (window.instgrm && instgrm.Embeds && instgrm.Embeds.process) {
+      instgrm.Embeds.process();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.getElementById('heroVideo');
+    const soundToggle = document.getElementById('soundToggle');
+
+    if (!heroVideo || !soundToggle) {
+      console.warn('Sound toggle init: missing heroVideo or soundToggle', { heroVideo, soundToggle });
+      return;
+    }
+
+    const icon = soundToggle.querySelector('.icon');
+
+    function setSoundUI(isOn){
+      soundToggle.setAttribute('aria-pressed', String(isOn));
+      soundToggle.setAttribute('aria-label', isOn ? 'Turn sound off' : 'Turn sound on');
+    }
+
+    // Start muted for autoplay
+    heroVideo.muted = true;
+    heroVideo.setAttribute('muted', '');
+    setSoundUI(false);
+
+    soundToggle.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      try {
+        const turningOn = heroVideo.muted;
+
+        if (turningOn) {
+          // Unmute inside the tap gesture
+          heroVideo.muted = false;
+          heroVideo.removeAttribute('muted');
+          heroVideo.volume = 1;
+
+          // Some browsers require play() after unmuting
+          await heroVideo.play();
+
+          setSoundUI(true);
+        } else {
+          heroVideo.muted = true;
+          heroVideo.setAttribute('muted', '');
+          setSoundUI(false);
+        }
+      } catch (err) {
+        // Revert if blocked
+        heroVideo.muted = true;
+        heroVideo.setAttribute('muted', '');
+        setSoundUI(false);
+        console.warn('Sound toggle blocked:', err);
+      }
+    });
+  });
+</script>
+</body>
+</html>
