@@ -42,6 +42,62 @@
       max-width: 100%;
     }
 
+    /* Make sure sections can host a background layer */
+    section{
+      position: relative;
+      overflow: hidden; /* keeps background contained */
+    }
+
+    /* IMG background layer */
+    .sectionBg{
+      position: relative; /* redundant but explicit */
+    }
+
+    /* Background photo layer (REAL image, not CSS background) */
+    .sectionPhoto{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      object-position: var(--bg-pos, 50% 10%);
+
+      opacity: 0.28;
+      filter: saturate(1.15) contrast(1.08);
+      transform: scale(1.06); /* gives room to reframe faces */
+
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Much lighter wash — just for readability */
+    .sectionBg::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index: 1;
+
+      background: linear-gradient(
+        180deg,
+        rgba(247,251,255,.25),
+        rgba(247,251,255,.45)
+      );
+      pointer-events:none;
+    }
+
+    /* Ensure your real content sits above the background layers */
+    .sectionBg > .wrap{
+      position: relative;
+      z-index: 2;
+    }
+
+    /* If your .panel already has a background, you can soften it a touch so the photo peeks through */
+    .sectionBg .panel{
+      background: rgba(255,255,255,.68); /* tweak as needed */
+    }
+
+
     /* -------------------------
        Spring / light theme tokens
     -------------------------- */
@@ -175,24 +231,6 @@
 
       position: relative;
     }
-
-    /* underline accent */
-    /* .titleMain::after{
-      content:"";
-      display:block;
-      width: 86px;
-      height: 3px;
-      margin-top: 10px;
-      border-radius: 999px;
-
-      background: linear-gradient(
-        90deg,
-        rgba(124,58,237,.75),
-        rgba(6,182,212,.65),
-        rgba(34,197,94,.55)
-      );
-      box-shadow: 0 10px 24px rgba(6,182,212,.16);
-    } */
 
     /* Subtitle */
     .titleSub{
@@ -742,7 +780,7 @@
         </div>
 
         <div class="heroCopy">
-          <div class="topbar reveal topbarGrid">
+          <!-- <div class="topbar reveal topbarGrid">
             <div class="badgeRow">
               <span class="badge"><span class="dot"></span> Christiains on Campus Spring Retreat</span>
             </div>
@@ -752,8 +790,8 @@
               <a class="pill pillBtn" href="#schedule">Schedule</a>
               <a class="pill pillBtn" href="#register">Register</a>
             </nav>
-          </div>
-
+          </div> -->
+          <span style="font-size: small;">Christians on Campus Spring Retreat</span>
           <h1 class="reveal heroTitle">
             <span class="titleMain">Revelation</span>
             <span class="titleSub">A Call to Overcome</span>
@@ -795,7 +833,8 @@
     </section>
 
     <!-- DETAILS -->
-    <section id="details">
+    <section id="details" class="sectionBg" style="--bg-pos: 50% 0%;">
+      <img class="sectionPhoto" src="./bg-details.jpg" alt="" aria-hidden="true" />
       <div class="wrap panel reveal">
         <div class="kicker"><span class="bar"></span> What to expect</div>
         <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Time alone with Jesus. Revelation from the word of God. Companionships in Christ.</h2>
@@ -824,7 +863,8 @@
     </section>
 
     <!-- SCHEDULE -->
-    <section id="schedule">
+    <section id="schedule" class="sectionBg" style="--bg-pos: 50% 0%;">
+      <img class="sectionPhoto" src="./bg-schedule.jpg" alt="" aria-hidden="true" />
       <div class="wrap panel reveal">
         <div class="kicker"><span class="bar"></span> Weekend Breakdown</div>
         <h2 style="margin:0 0 10px; font-size: 24px; letter-spacing:-.01em;">Simple schedule. Awesome weekend</h2>
@@ -865,7 +905,8 @@
     </section>
 
     <!-- REGISTER -->
-    <section id="register">
+    <section id="register" class="sectionBg" style="--bg-pos: 50% 0%;">
+      <img class="sectionPhoto" src="./bg-register.jpg" alt="" aria-hidden="true" />
       <div class="wrap panel reveal">
         <div class="kicker"><span class="bar"></span> Register</div>
         <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Save your spot</h2>
