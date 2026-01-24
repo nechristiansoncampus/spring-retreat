@@ -162,7 +162,7 @@
     main{
       height: 100svh;
       overflow-y: auto;
-      scroll-snap-type: y mandatory;
+      scroll-snap-type: y proximity;
       scroll-behavior: smooth;
       overscroll-behavior: contain;
       scroll-padding-top: 18px;
@@ -637,7 +637,7 @@
       line-height: 1.45;
     }
     .check{
-      width: 18px; height: 18px;
+      width: 21px; height: 18px;
       border-radius: 7px;
       flex: 0 0 auto;
       background: linear-gradient(180deg, rgba(6,182,212,.18), rgba(34,197,94,.14));
@@ -724,6 +724,231 @@
       .reveal{ transition: none; transform: none; opacity: 1; }
       .btnPrimary:hover::after{ animation: none; }
     }
+
+    /* Title + intro */
+    .scheduleTitle{
+      margin: 4px 0 8px;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .scheduleIntro{
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Meta chips */
+    .scheduleMeta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 16px;
+    }
+    .metaChip{
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.54);
+      color: rgba(17,24,39,.80);
+    }
+
+    /* Day cards layout */
+    .dayGrid{
+      display: grid;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    /* Two columns on wider screens */
+    @media (min-width: 860px){
+      .dayGrid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
+    /* Day card */
+    .dayCard{
+      border-radius: 22px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.58);
+      overflow: hidden;
+      min-height: 220px; /* adds vertical presence */
+    }
+
+    /* Top band */
+    .dayTop{
+      padding: 14px 14px 12px;
+      background: linear-gradient(
+        180deg,
+        rgba(124,58,237,.14),
+        rgba(6,182,212,.08),
+        rgba(255,255,255,0)
+      );
+    }
+    .dayName{
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: rgba(11,18,32,.92);
+    }
+    .dayHint{
+      font-size: 13.5px;
+      color: rgba(17,24,39,.68);
+      line-height: 1.35;
+    }
+
+    /* Timeline list */
+    .dayTimeline{
+      /* One source of truth for alignment */
+      --dot-col: 22px;      /* width of the dot/rail column */
+      --rail: 2px;          /* rail thickness */
+      --dot: 7px;          /* dot size */
+
+      list-style: none;
+      margin: 0;
+      padding: 14px 14px 16px;
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* The rail: centered in the dot column, always */
+    .dayTimeline::before{
+      content:"";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+
+      /* center of dot column */
+      left: 25px;
+      transform: translateX(-50%);
+
+      width: var(--rail);
+      border-radius: 999px;
+
+      background: linear-gradient(
+        180deg,
+        rgba(124,58,237,.35),
+        rgba(6,182,212,.22),
+        rgba(34,197,94,.18)
+      );
+      opacity: .65;
+
+      mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    /* Each row: dot column + text column */
+    .dayTimeline li{
+      display: grid;
+      grid-template-columns: var(--dot-col) minmax(0,1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Dot: centered in the dot column, sits on top of the rail */
+    .dayTimeline .dot{
+      width: var(--dot);
+      height: var(--dot);
+      border-radius: 999px;
+      margin: 9px auto 0;       /* centers dot horizontally */
+      z-index: 1;
+
+      background: rgba(124,58,237,.62);
+      box-shadow:
+        0 0 0 3px rgba(255,255,255,.70),
+        0 10px 18px rgba(124,58,237,.16);
+    }
+
+    /* Text */
+    .dayTimeline .txt{
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(17,24,39,.86);
+    }
+
+    /* Footer note */
+    .scheduleFoot{
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(17,24,39,.14);
+      font-size: 13.5px;
+      color: var(--muted);
+      opacity: .95;
+    }
+
+    .footTitle{
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      margin-bottom: 6px;
+      opacity: .75;
+    }
+
+    .footList{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      line-height: 1.5;
+    }
+
+    .footList span{
+      white-space: nowrap;
+    }
+
+    .floatingRegister{
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 12px 16px;
+      border-radius: 999px;
+
+      border: 1px solid rgba(17,24,39,.12);
+
+      /* SAME text treatment */
+      color: rgba(17,24,39,.92);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      text-decoration: none;
+
+      transition:
+        opacity .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+    }
+
+    /* visible state */
+    .floatingRegister.isOn{
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* press feedback – same as other pills */
+    .floatingRegister:active{
+      transform: translateX(-50%) translateY(1px) scale(.99);
+      box-shadow:
+        0 6px 18px rgba(15,23,42,.14),
+        0 1px 0 rgba(255,255,255,.6) inset;
+    }
+
+    /* icon – identical treatment */
+    .frIcon{
+      display: inline-flex;
+      opacity: .75;
+    }
+
   </style>
   <script>
     const heroVideo = document.getElementById('heroVideo');
@@ -780,17 +1005,6 @@
         </div>
 
         <div class="heroCopy">
-          <!-- <div class="topbar reveal topbarGrid">
-            <div class="badgeRow">
-              <span class="badge"><span class="dot"></span> Christiains on Campus Spring Retreat</span>
-            </div>
-
-            <nav class="pillRow" aria-label="Quick links">
-              <a class="pill pillBtn" href="#details">Details</a>
-              <a class="pill pillBtn" href="#schedule">Schedule</a>
-              <a class="pill pillBtn" href="#register">Register</a>
-            </nav>
-          </div> -->
           <span style="font-size: small;">Christians on Campus Spring Retreat</span>
           <h1 class="reveal heroTitle">
             <span class="titleMain">Revelation</span>
@@ -801,7 +1015,7 @@
           </p>
 
           <div class="ctaRow reveal">
-            <a class="btn btnPrimary" href="#register" aria-label="Register now">
+            <a class="btn btnPrimary" href="https://forms.gle/Tf769eEGfrUZns87A" aria-label="Register now">
               Register
               <span aria-hidden="true">→</span>
             </a>
@@ -849,10 +1063,6 @@
               <li><span class="check"></span><span><b>Messages from the Bible</b> that help you experience and enjoy Christ.</span></li>
               <li><span class="check"></span><span><b>Singing</b> to turn our hearts to the Lord Jesus.</span></li>
               <li><span class="check"></span><span><b>Small groups</b> for open conversation and encouragement.</span></li>
-            </ul>
-          </div>
-          <div>
-            <ul class="list">
               <li><span class="check"></span><span><b>Rest + fun</b>: games, snow, and snacks.</span></li>
               <li><span class="check"></span><span><b>Jesus time</b>: personal prayer and time alone with the Lord.</span></li>
               <li><span class="check"></span><span><b>Practical support</b>: rides, scholarships, and first-time-friendly vibes.</span></li>
@@ -863,44 +1073,65 @@
     </section>
 
     <!-- SCHEDULE -->
-    <section id="schedule" class="sectionBg" style="--bg-pos: 50% 0%;">
-      <img class="sectionPhoto" src="./bg-schedule.jpg" alt="" aria-hidden="true" />
-      <div class="wrap panel reveal">
-        <div class="kicker"><span class="bar"></span> Weekend Breakdown</div>
-        <h2 style="margin:0 0 10px; font-size: 24px; letter-spacing:-.01em;">Simple schedule. Awesome weekend</h2>
+    <section id="schedule" class="sectionBg" style="--bg-pos: 50% 18%;">
+      <img class="sectionPhoto" src="./bg-schedule.jpg" alt="" aria-hidden="true">
 
-        <div class="grid2">
-          <div class="metaCard" style="margin:0;">
-            <div>
-              <b>Saturday</b>
-              <div class="value">Session 1 • Small groups • Free time</div>
-              <div class="hint">Worship night + prayer</div>
+      <div class="wrap panel reveal schedulePanel">
+        <div class="kicker"><span class="bar"></span> Schedule</div>
+
+        <h2 class="scheduleTitle">Simple Schedule. Awesome Weekend.</h2>
+
+        <p class="scheduleIntro">
+          Packed with the word, personal prayer, group fellowship, and free time.
+        </p>
+
+        <div class="scheduleMeta">
+          <span class="metaChip">Feb 21–22</span>
+          <span class="metaChip">Sat morning → Sun afternoon</span>
+        </div>
+
+        <div class="dayGrid">
+          <!-- Saturday -->
+          <div class="dayCard">
+            <div class="dayTop">
+              <div class="dayName">Saturday</div>
+              <div class="dayHint">Arrival • Word • Rest • Fellowship</div>
             </div>
-            <div aria-hidden="true">☀️</div>
+
+            <ol class="dayTimeline">
+              <li><span class="dot"></span><span class="txt">Arrival and settling in</span></li>
+              <li><span class="dot"></span><span class="txt">Jesus time and messages from the Word</span></li>
+              <li><span class="dot"></span><span class="txt">Meals, rest, and free time together</span></li>
+              <li><span class="dot"></span><span class="txt">Group times and fellowship</span></li>
+            </ol>
           </div>
 
-          <div class="metaCard" style="margin:0;">
-            <div>
-              <b>Sunday</b>
-              <div class="value">Session 3 • Communion • Send-off</div>
-              <div class="hint">Return to campus</div>
+          <!-- Sunday -->
+          <div class="dayCard">
+            <div class="dayTop">
+              <div class="dayName">Sunday</div>
+              <div class="dayHint">Final word • Overflow • Departure</div>
             </div>
-            <div aria-hidden="true">🕊️</div>
-          </div>
 
-          <div class="metaCard" style="margin:0;">
-            <div>
-              <b>Bring</b>
-              <div class="value">Bible • warm layers • water bottle</div>
-              <div class="hint">Optional: journal, board games</div>
-            </div>
-            <div aria-hidden="true">🎒</div>
+            <ol class="dayTimeline">
+              <li><span class="dot"></span><span class="txt">Jesus time and last message</span></li>
+              <li><span class="dot"></span><span class="txt">Fellowship and sharing</span></li>
+              <li><span class="dot"></span><span class="txt">Clean up and photos</span></li>
+              <li><span class="dot"></span><span class="txt">Drive home</span></li>
+            </ol>
           </div>
         </div>
 
-        <p style="margin: 14px 0 0; color: var(--muted2); line-height:1.6;">
-          Tip: Keep the schedule flexible. The best moments are often unplanned.
-        </p>
+        <div class="scheduleFoot">
+          <div class="footTitle">What to bring</div>
+          <div class="footList">
+            <span>📖 Bible </span>
+            <span>🧥 Warm clothes </span>
+            <span>🪥 Toiletries </span>
+            <span>🖊️ Pen or pencil </span>
+            <span>🛌 Bedding or sleeping bag </span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -909,14 +1140,14 @@
       <img class="sectionPhoto" src="./bg-register.jpg" alt="" aria-hidden="true" />
       <div class="wrap panel reveal">
         <div class="kicker"><span class="bar"></span> Register</div>
-        <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Save your spot</h2>
+        <h2 style="margin:0 0 8px; font-size: 24px; letter-spacing:-.01em;">Sign up now!</h2>
         <p style="margin:0 0 14px; color: var(--muted); line-height:1.6;">
-          Registration includes lodging + meals. Scholarships available—don’t let cost stop you.
+          Registration includes lodging + meals. Scholarships available—don’t let cost stop you. Deadline is 2/15.
         </p>
 
         <div class="ctaRow" style="margin: 0;">
-          <a class="btn btnPrimary" href="https://example.com/register">Open registration</a>
-          <a class="btn" href="mailto:retreat@yourcampus.org">Ask a question</a>
+          <a class="btn btnPrimary" href="https://forms.gle/Tf769eEGfrUZns87A">Register here</a>
+          <a class="btn" href="mailto:nechristiansoncampus@gmail.com">Ask a question</a>
         </div>
 
         <div style="height: 14px;"></div>
@@ -924,17 +1155,24 @@
         <div class="metaCard" style="margin:0;">
           <div>
             <b>Contact</b>
-            <div class="value">[Name] • [Phone or Email]</div>
-            <div class="hint">Rides? scholarship? roommate request? we got you.</div>
+            <div class="value">nechristiansoncampus@gmail.com</div>
+            <div class="hint">Rides? Scholarship? We got you.</div>
           </div>
           <div aria-hidden="true">💬</div>
         </div>
-
-        <p style="margin: 14px 0 0; color: rgba(11,18,32,.55); font-size: 12.5px; line-height:1.6;">
-          By registering, you agree to the retreat guidelines and code of conduct.
-        </p>
       </div>
     </section>
+
+    <a id="floatingRegister" class="floatingRegister btnPrimary" href="https://forms.gle/Tf769eEGfrUZns87A" aria-label="Register">
+      Register
+      <span class="frIcon" aria-hidden="true">
+        <!-- simple arrow svg -->
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
   </main>
 
 <script>
@@ -1024,6 +1262,44 @@
       }
     });
   });
+
+  (() => {
+    const fab = document.getElementById('floatingRegister');
+    const scroller = document.getElementById('scroller');
+    const sections = ['top','details','schedule','register']
+      .map(id => document.getElementById(id));
+
+    if(!fab || !scroller || sections.some(x => !x)) return;
+
+    const state = {
+      top: false,
+      details: false,
+      schedule: false,
+      register: false
+    };
+
+    const update = () => {
+      const show =
+        (state.details || state.schedule) &&
+        !(state.top || state.register);
+
+      fab.classList.toggle('isOn', show);
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        state[e.target.id] = e.isIntersecting;
+      });
+      update();
+    }, {
+      root: scroller,
+      threshold: 0.45
+    });
+
+    sections.forEach(el => io.observe(el));
+    update();
+  })();
+
 </script>
 </body>
 </html>
